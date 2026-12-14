@@ -1,6 +1,6 @@
 # WP6003 → MQTT (ESP32-C3 Super Mini)
 
-Скетч `read1.ino` читает данные с BLE-датчика **WP6003** (Sensirion SGP30 внутри)
+Скетч `esp_WP6003_mqtt.ino` читает данные с BLE-датчика **WP6003** (Sensirion SGP30 внутри)
 и публикует их в MQTT. Плата — **ESP32-C3 Super Mini**, библиотеки — **NimBLE-Arduino 2.x**
 и **PubSubClient**.
 
@@ -59,13 +59,13 @@
 
 ## Настройка Wi-Fi и MQTT
 
-В начале `read1.ino`:
+В начале `esp_WP6003_mqtt.ino`:
 
 ```cpp
-static const char* WIFI_SSID = "KamazX";
+static const char* WIFI_SSID = "your_wifi";
 static const char* WIFI_PASS = "...";
 
-static const char* MQTT_HOST = "mqtt.k240.ru";
+static const char* MQTT_HOST = "mqttserver.com";
 static const uint16_t MQTT_PORT = 1883;
 static const char* MQTT_USER = "";
 static const char* MQTT_PASS = "";
@@ -140,16 +140,8 @@ ESPBLE/<MAC>/status → online
 ## Сборка и прошивка
 
 ```cmd
-compc3
-uplc3 COM19
-serial COM19
-```
-
-Или вручную:
-
-```cmd
-arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc read1
-arduino-cli upload -p COM19 --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc read1
+arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc esp_WP6003_mqtt
+arduino-cli upload -p COM19 --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc esp_WP6003_mqtt
 ```
 
 ## Известные особенности
@@ -164,14 +156,3 @@ arduino-cli upload -p COM19 --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc read1
 - **Retain:** числовые топики публикуются с `retain=true`, JSON и текст — с
   `retain=false`. Статус — `retain=true` (LWT).
 
-## Структура файлов
-
-```
-read1.ino   — основной скетч
-gen.py          — этот генератор README
-README.md       — сгенерированная документация
-```
-
----
-
-_Сгенерировано 2026-12-14 12:12 скриптом `gen.py`._
